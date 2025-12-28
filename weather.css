@@ -1,0 +1,117 @@
+:root{
+  --bg: #222;
+  --card-grad: linear-gradient(135deg, #00feba, #5b548a);
+  --text: #fff;
+  --soft: #ebfffc;
+  --shadow: rgba(0,0,0,.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+html, body {
+  height: 100%;
+  background-color: #111;
+  color: var(--text);
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.card {
+  width: min(92%, 520px);
+  background: var(--card-grad);
+  color: #fff;
+  margin: 2rem auto;
+  border-radius: 28px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 20px 40px var(--shadow);
+  position: relative;
+  isolation: isolate;
+}
+
+@media (max-width: 420px){
+  .card { padding: 20px; border-radius: 20px; }
+  .weather-icon { width: 140px; }
+}
+
+.search {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.search input {
+  border: 0;
+  outline: 0;
+  background: #ebfffc;
+  color: #555;
+  padding: 12px 20px;
+  height: 48px;
+  border-radius: 28px;
+  flex: 1;
+  font-size: 16px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.05);
+}
+
+.search button {
+  border: 0;
+  outline: 0;
+  background: #ebfffc;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: transform .2s;
+}
+.search button:active { transform: scale(0.96); }
+
+.search button img { width: 18px; height: 18px; }
+
+.weather-icon { width: 170px; margin-top: 16px; }
+
+.weather h1 { font-size: 64px; font-weight: 500; }
+
+.weather h2 { font-size: 40px; font-weight: 400; margin-top: -6px; }
+
+.details {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  margin-top: 26px;
+}
+@media (max-width: 520px){
+  .details { flex-direction: column; gap: 12px; }
+}
+
+.col {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  min-width: 120px;
+}
+
+.col img { width: 40px; margin-right: 10px; }
+
+.humidity, .wind { font-size: 22px; margin-top: -6px; }
+
+.weather { display: none; }
+
+.error { text-align: left; margin-left: 10px; font-size: 14px; margin-top: 8px; }
+
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b0d12; }
+  body { background-color: #0b0d12; }
+}
